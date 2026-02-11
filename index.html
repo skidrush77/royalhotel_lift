@@ -252,6 +252,16 @@ function findMatches(){
             }
         }
     }
+    // 2x2 square matches
+    for(let r=0;r<ROWS-1;r++){
+        for(let c=0;c<COLS-1;c++){
+            let t=grid[r][c];
+            if(t!==null&&t===grid[r][c+1]&&t===grid[r+1][c]&&t===grid[r+1][c+1]){
+                matched.add(r+','+c); matched.add(r+','+(c+1));
+                matched.add((r+1)+','+c); matched.add((r+1)+','+(c+1));
+            }
+        }
+    }
     return Array.from(matched).map(s=>{let[r,c]=s.split(',').map(Number);return{r,c};});
 }
 function wouldMatch(r1,c1,r2,c2){
